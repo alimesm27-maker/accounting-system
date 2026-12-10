@@ -6,88 +6,215 @@
 <title>الإخلاص للحلول المحاسبية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{
+  --navy:#112238;
+  --navy-2:#1d3554;
+  --teal:#128066;
+  --teal-soft:#e4f6ef;
+  --red:#cf3f4b;
+  --red-soft:#fff0f2;
+  --amber:#b4690e;
+  --amber-soft:#fff3df;
+  --purple:#6647b8;
+  --purple-soft:#efeaff;
+  --bg:#eef3f9;
+  --card:#ffffff;
+  --text:#1d2a3a;
+  --muted:#68778d;
+  --border:#e2e8f0;
+  --shadow:0 10px 30px rgba(17,34,56,.07);
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fb;color:#202b3c;font-family:Cairo,sans-serif}
-button,input,select{font-family:inherit}
-header{background:#14243b;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0;font-size:21px}
-header small{color:#b5c3d5}
-.container{max-width:1300px;margin:28px auto;padding:0 18px}
+body{
+  margin:0;
+  background:radial-gradient(circle at top right,#e2ecf8 0%,var(--bg) 52%,#e9eff7 100%);
+  color:var(--text);
+  font-family:Cairo,sans-serif;
+  min-height:100vh;
+}
+button,input,select,textarea{font-family:inherit}
+header{
+  background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 65%,#165852 100%);
+  color:#fff;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 6px 24px rgba(17,34,56,.18);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo-box{
+  width:48px;height:48px;border-radius:14px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;place-items:center;
+  backdrop-filter:blur(6px);
+}
+header h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.2px}
+header small{color:#c9d6e6;font-size:12px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.container{max-width:1320px;margin:26px auto;padding:0 18px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.search{background:white;border:1px solid #e0e6ef;border-radius:9px;padding:11px 14px;min-width:230px;outline:none}
-.btn{border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:700;font-size:13px}
-.primary{background:#168267;color:white}
-.dark{background:#203653;color:white}
-.light{background:#eaf0f7;color:#30445e}
-.danger{background:#fff0f0;color:#d33}
-.purple{background:#eee9ff;color:#6849b4}
-.orange{background:#fff2df;color:#a96513}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
-.card,.panel{background:white;border:1px solid #edf0f5;border-radius:13px;padding:19px;box-shadow:0 3px 15px #14243b08}
-.card span{font-size:13px;color:#778398}
-.card strong{display:block;font-size:23px;margin-top:5px}
+.search{
+  background:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:10px 14px;min-width:240px;outline:none;font-size:13px;
+  box-shadow:0 2px 8px rgba(17,34,56,.03);
+}
+.btn{
+  border:0;border-radius:10px;padding:10px 15px;cursor:pointer;
+  font-weight:700;font-size:13px;transition:.16s ease;display:inline-flex;
+  align-items:center;gap:6px;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(.98)}
+.primary{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(18,128,102,.22)}
+.dark{background:var(--navy-2);color:#fff}
+.light{background:#e9eff6;color:#2b3f59}
+.info{background:#e6f2ff;color:#17569c}
+.danger{background:var(--red-soft);color:var(--red)}
+.purple{background:var(--purple-soft);color:var(--purple)}
+.orange{background:var(--amber-soft);color:var(--amber)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.card,.panel{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:18px;box-shadow:var(--shadow);
+}
+.card{position:relative;overflow:hidden}
+.card::after{
+  content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;
+  background:var(--navy-2);opacity:.7;
+}
+.card.c-lana::after{background:var(--teal)}
+.card.c-lakom::after{background:var(--red)}
+.card.c-net::after{background:var(--purple)}
+.card span{font-size:12.5px;color:var(--muted);font-weight:600}
+.card strong{display:block;font-size:22px;margin-top:6px;font-weight:800}
+.card small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
 .panel{margin-bottom:20px}
-.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.panel-title h3{margin:0;font-size:17px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:780px}
-th{background:#f2f5f9;color:#526176;font-size:12px;padding:13px 9px;white-space:nowrap}
-td{padding:11px 9px;border-bottom:1px solid #edf0f5;text-align:center;font-size:13px}
-tbody tr:hover{background:#f8fafc}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.panel-title h3{margin:0;font-size:17px;font-weight:800}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #edf1f6}
+table{width:100%;border-collapse:collapse;min-width:820px;background:#fff}
+th{background:#f4f7fb;color:#4a5a70;font-size:12px;padding:12px 9px;white-space:nowrap;border-bottom:1px solid var(--border)}
+td{padding:11px 9px;border-bottom:1px solid #eef2f7;text-align:center;font-size:13px;vertical-align:middle}
+tbody tr:hover{background:#f7faff}
 .name{text-align:right;font-weight:700}
-.number{font-weight:800;color:#284968}
-.lana{color:#16865f}.lakom{color:#d74a4a}.zero{color:#8993a2}
-.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
-.tag.lana{background:#e4f6ed}.tag.lakom{background:#fff0f0}.tag.zero{background:#edf0f4}
-.icon-btn{border:0;border-radius:7px;padding:7px 10px;cursor:pointer}
+.number{font-weight:800;color:#224363;font-variant-numeric:tabular-nums}
+.lana{color:var(--teal)}.lakom{color:var(--red)}.zero{color:#7c8798}
+.tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:700}
+.tag.lana{background:var(--teal-soft);color:var(--teal)}
+.tag.lakom{background:var(--red-soft);color:var(--red)}
+.tag.zero{background:#edf1f6;color:#64748b}
+.actions-cell{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.icon-btn{border:0;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px;font-weight:700}
 .account-row{cursor:pointer}
 .hidden{display:none!important}
-.back{margin-bottom:15px}
-.account-info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.balance-box{background:#f2f7f6;border:1px solid #dceee7;border-radius:11px;padding:12px 22px}
-.balance-box small{color:#64748b}
-.balance-box strong{display:block;font-size:23px}
-.filter-box{display:flex;gap:8px;align-items:end;flex-wrap:wrap;background:#f7f9fc;padding:13px;border-radius:10px;margin-bottom:17px}
+.back{margin-bottom:14px}
+.account-info{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:14px;margin-bottom:18px;
+  background:linear-gradient(135deg,#f8fbff,#eef5fb);
+  border:1px solid #dce6f2;border-radius:14px;padding:16px 20px;
+}
+.account-info h2{margin:3px 0 0;font-size:22px}
+.balance-box{
+  background:#fff;border:1px solid #d9e6e1;border-radius:13px;
+  padding:12px 22px;min-width:190px;text-align:center;
+}
+.balance-box small{color:var(--muted);font-size:12px}
+.balance-box strong{display:block;font-size:24px;font-weight:800}
+.filter-box{
+  display:flex;gap:10px;align-items:end;flex-wrap:wrap;
+  background:#f7f9fc;border:1px solid #e7edf5;padding:13px;border-radius:12px;margin-bottom:16px;
+}
 .field{display:flex;flex-direction:column;gap:5px}
-.field label{font-size:12px;font-weight:700;color:#526176}
-.field input,.field select{padding:9px;border:1px solid #dce3ed;border-radius:8px;background:white;min-width:145px;outline:none}
+.field label{font-size:12px;font-weight:700;color:#4a5a70}
+.field input,.field select,.field textarea{
+  padding:9px 11px;border:1px solid #d6dfeb;border-radius:9px;
+  background:#fff;min-width:145px;outline:none;font-size:13px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,128,102,.14);
+}
 .editable{cursor:text}
 .editable:hover{background:#fff8df;outline:1px dashed #e3b84d}
-.audit{width:19px;height:19px;accent-color:#16865f;cursor:pointer}
+.audit{width:18px;height:18px;accent-color:var(--teal);cursor:pointer}
 .audited{background:#f0faf5}
-.modal-bg{position:fixed;inset:0;background:#10203888;display:flex;justify-content:center;align-items:center;padding:15px;z-index:10}
-.modal{background:white;width:100%;max-width:430px;padding:24px;border-radius:14px;max-height:90vh;overflow:auto}
-.modal h3{margin:0 0 18px}
-.modal .field{margin-bottom:13px}
-.modal .field input,.modal .field select{width:100%}
-.modal-actions{display:flex;gap:8px;margin-top:18px}
-.modal-actions button{flex:1}
-.empty{text-align:center;padding:30px;color:#94a3b8}
-.match-preview{background:#f7f9fc;border:1px solid #e5eaf1;border-radius:10px;padding:15px;white-space:pre-wrap;line-height:2;font-size:13px}
-.keyboard-help{background:#f1f6fb;padding:10px;border-radius:8px;font-size:12px;color:#526176;margin-bottom:15px;line-height:2}
-.field input:focus,.field select:focus{border:2px solid #168267;box-shadow:0 0 0 3px #16826718}
-footer{text-align:center;color:#94a3b8;padding:22px;font-size:12px}
+.modal-bg{
+  position:fixed;inset:0;background:rgba(12,24,42,.56);
+  display:flex;justify-content:center;align-items:center;padding:15px;z-index:20;
+  backdrop-filter:blur(3px);
+}
+.modal{
+  background:#fff;width:100%;max-width:470px;padding:24px;
+  border-radius:16px;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(12,24,42,.28);
+}
+.modal h3{margin:0 0 16px;font-size:18px}
+.modal .field{margin-bottom:12px}
+.modal .field input,.modal .field select,.modal .field textarea{width:100%}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin:8px 0}
+.modal-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.modal-actions button{flex:1;justify-content:center}
+.empty{text-align:center;padding:32px;color:#8a99ad}
+.match-preview{
+  background:#f6f9fc;border:1px solid #e1e8f0;border-radius:12px;
+  padding:15px;white-space:pre-wrap;line-height:1.95;font-size:13px;
+}
+.keyboard-help{
+  background:#eef6f9;border-right:4px solid var(--teal);
+  padding:10px 12px;border-radius:9px;font-size:12px;color:#354a63;margin-bottom:14px;line-height:1.9;
+}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;
+  font-size:13px;font-weight:700;opacity:0;pointer-events:none;
+  transition:.22s ease;z-index:50;box-shadow:0 12px 28px rgba(12,24,42,.28);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:#7e8ea3;padding:22px;font-size:12px}
+
+.print-sheet{display:none}
+.print-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
+.print-box{border:1px solid #cbd5e1;border-radius:8px;padding:10px;text-align:center}
+.print-box small{display:block;color:#475569;font-size:11px}
+.print-box strong{font-size:15px}
+
+@media(max-width:920px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:650px){
-.container{margin:16px auto;padding:0 10px}
-.cards{grid-template-columns:1fr}
-.search{width:100%}
-.card{padding:13px}
-.panel{padding:12px}
-header{padding:15px}
-.filter-box .field{flex:1;min-width:120px}
-.filter-box input{width:100%;min-width:0}
+  .container{margin:16px auto;padding:0 10px}
+  .cards{grid-template-columns:1fr}
+  .search{width:100%}
+  .card,.panel{padding:14px}
+  header{padding:14px}
+  .filter-box .field{flex:1;min-width:120px}
+  .filter-box input{width:100%;min-width:0}
 }
 @media print{
-@page{size:A4 landscape;margin:12mm}
-body{background:white;color:black}
-header,.back,.toolbar,.filter-box,.no-print,footer{display:none!important}
-.container{max-width:none;margin:0;padding:0}
-.panel{box-shadow:none;border:0;padding:0}
-.table-wrap{overflow:visible}
-table{min-width:0;width:100%;font-size:10px}
-th,td{padding:7px 4px;font-size:10px}
-.account-info{margin-bottom:20px}
-.balance-box{border:1px solid #ccc}
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;color:#000}
+  header,.back,.toolbar,.filter-box,.no-print,footer,.toast{display:none!important}
+  .container{max-width:none;margin:0;padding:0}
+  .panel{box-shadow:none;border:0;padding:0}
+  .account-info{background:#f8fafc;border:1px solid #cbd5e1;margin-bottom:12px}
+  .table-wrap{overflow:visible;border:1px solid #cbd5e1}
+  table{min-width:0;width:100%;font-size:10px}
+  th{background:#e2e8f0!important;color:#0f172a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,td{padding:6px 5px;font-size:10px;border-color:#cbd5e1}
+  .print-sheet{display:block}
+  .print-banner{
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:3px solid #112238;padding-bottom:10px;margin-bottom:12px;
+  }
+  .print-brand{display:flex;align-items:center;gap:10px}
+  .print-footer{
+    margin-top:16px;padding-top:10px;border-top:1px solid #cbd5e1;
+    display:flex;justify-content:space-between;font-size:11px;
+  }
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -97,650 +224,785 @@ th,td{padding:7px 4px;font-size:10px}
 <body>
 
 <header>
-<div>
-<h2>الإخلاص | الحلول المحاسبية</h2>
-<small>نظام إدارة الحسابات وكشوف الحسابات</small>
-</div>
-<div>💼</div>
+  <div class="brand">
+    <div class="logo-box" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="M6 10L16 4L26 10V22L16 28L6 22V10Z" stroke="#fff" stroke-width="2.2"/>
+        <path d="M11 16.5L14.5 20L21.5 12.5" stroke="#45e0b6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h2 id="brandTitle">الإخلاص | الحلول المحاسبية</h2>
+      <small id="brandSubtitle">نظام إدارة الحسابات وكشوف الحسابات</small>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn light" onclick="openSettingsModal()">⚙️ الإعدادات</button>
+  </div>
 </header>
 
 <div class="container">
 
 <section id="homePage">
-<div class="toolbar">
-<input class="search" id="accountSearch" placeholder="🔍 ابحث عن حساب..." oninput="renderAccounts()">
-<button class="btn primary" onclick="openAccountModal()">＋ إضافة حساب</button>
-</div>
+  <div class="toolbar">
+    <input class="search" id="accountSearch" placeholder="🔍 ابحث عن حساب أو رقم..." oninput="renderAccounts()">
+    <button class="btn primary" onclick="openAccountModal()">＋ إضافة حساب</button>
+  </div>
 
-<div class="cards">
-<div class="card"><span>إجمالي الحسابات</span><strong id="totalAccounts">0</strong></div>
-<div class="card"><span>حسابات لنا</span><strong class="lana" id="lanaCount">0</strong></div>
-<div class="card"><span>حسابات لكم</span><strong class="lakom" id="lakomCount">0</strong></div>
-</div>
+  <div class="cards">
+    <div class="card">
+      <span>إجمالي الحسابات</span>
+      <strong id="totalAccounts">0</strong>
+      <small id="accountCount">0 حساب</small>
+    </div>
+    <div class="card c-lana">
+      <span>إجمالي أرصدة لنا</span>
+      <strong class="lana" id="lanaTotal">0.00</strong>
+      <small id="lanaCount">0 حساب</small>
+    </div>
+    <div class="card c-lakom">
+      <span>إجمالي أرصدة لكم</span>
+      <strong class="lakom" id="lakomTotal">0.00</strong>
+      <small id="lakomCount">0 حساب</small>
+    </div>
+    <div class="card c-net">
+      <span>صافي الرصيد العام</span>
+      <strong id="netTotal">0.00</strong>
+      <small id="netType">متوازن</small>
+    </div>
+  </div>
 
-<div class="panel">
-<div class="panel-title"><h3>📁 قائمة الحسابات</h3><small id="accountCount"></small></div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>رقم الحساب</th><th>اسم الحساب</th><th>الرصيد</th><th>نوع الرصيد</th><th>الخيارات</th></tr></thead>
-<tbody id="accountsTable"></tbody>
-</table>
-</div>
-</div>
+  <div class="panel">
+    <div class="panel-title">
+      <h3>📁 قائمة الحسابات</h3>
+      <small id="sequenceInfo" style="color:var(--muted)"></small>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>رقم الحساب</th>
+            <th>اسم الحساب</th>
+            <th>الرصيد</th>
+            <th>نوع الرصيد</th>
+            <th>الخيارات</th>
+          </tr>
+        </thead>
+        <tbody id="accountsTable"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <section id="detailPage" class="hidden">
-<button class="btn light back" onclick="showHome()">← العودة للحسابات</button>
-<div class="panel">
+  <button class="btn light back" onclick="showHome()">← العودة للحسابات</button>
+  <div class="panel">
+    <div class="print-sheet" id="printHeader">
+      <div class="print-banner">
+        <div class="print-brand">
+          <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#112238"/>
+            <path d="M8 11L16 6L24 11V21L16 26L8 21V11Z" stroke="#fff" stroke-width="2"/>
+            <path d="M12 16.5L15 19.5L21 13" stroke="#45e0b6" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong id="printBrandName" style="font-size:17px;display:block">الإخلاص للحلول المحاسبية</strong>
+            <span style="font-size:11px;color:#475569">كشف حساب رسمي معتمد</span>
+          </div>
+        </div>
+        <div style="text-align:left;font-size:11px;color:#334155">
+          <div>تاريخ الطباعة: <b id="printNow"></b></div>
+          <div>الفترة: <b id="printPeriod"></b></div>
+        </div>
+      </div>
+      <div class="print-summary">
+        <div class="print-box"><small>اسم الحساب</small><strong id="printName"></strong></div>
+        <div class="print-box"><small>رقم الحساب</small><strong id="printNumber"></strong></div>
+        <div class="print-box"><small>الرصيد النهائي</small><strong id="printBalance"></strong></div>
+      </div>
+    </div>
 
-<div class="account-info">
-<div>
-<small>كشف حساب رقم <b id="detailNumber"></b></small>
-<h2 id="detailName"></h2>
-</div>
-<div class="balance-box">
-<small>الرصيد النهائي</small>
-<strong id="finalBalance"></strong>
-<span id="finalType"></span>
-</div>
-</div>
+    <div class="account-info">
+      <div>
+        <small>كشف حساب رقم <b id="detailNumber"></b></small>
+        <h2 id="detailName"></h2>
+      </div>
+      <div class="balance-box">
+        <small>الرصيد النهائي</small>
+        <strong id="finalBalance"></strong>
+        <span id="finalType" class="tag zero">متوازن</span>
+      </div>
+    </div>
 
-<div class="toolbar no-print">
-<input class="search" id="movementSearch" placeholder="🔍 ابحث عن حركة..." oninput="renderMovements()">
-<button class="btn primary" onclick="openMovementModal()">＋ إضافة حركة</button>
-<button class="btn purple" onclick="openMatch()">📋 نسخ المطابقة</button>
-<button class="btn dark" onclick="printStatement()">🖨 طباعة PDF</button>
-</div>
+    <div class="toolbar no-print">
+      <input class="search" id="movementSearch" placeholder="🔍 ابحث عن حركة..." oninput="renderMovements()">
+      <button class="btn primary" onclick="openMovementModal()">＋ إضافة حركة</button>
+      <button class="btn purple" onclick="copyMatchDirect()">📋 نسخ المطابقة</button>
+      <button class="btn light" onclick="openMatch()">👁 معاينة المطابقة</button>
+      <button class="btn dark" onclick="printStatement()">🖨 طباعة PDF</button>
+    </div>
 
-<div class="filter-box no-print">
-<div class="field"><label>من تاريخ</label><input type="date" id="dateFrom" onchange="renderMovements()"></div>
-<div class="field"><label>إلى تاريخ</label><input type="date" id="dateTo" onchange="renderMovements()"></div>
-<button class="btn orange" onclick="clearDateFilter()">إلغاء التصفية</button>
-</div>
+    <div class="filter-box no-print">
+      <div class="field"><label>من تاريخ</label><input type="date" id="dateFrom" onchange="renderMovements()"></div>
+      <div class="field"><label>إلى تاريخ</label><input type="date" id="dateTo" onchange="renderMovements()"></div>
+      <button class="btn orange" onclick="clearDateFilter()">إلغاء التصفية</button>
+    </div>
 
-<div id="printHeader" class="hidden">
-<h2 style="text-align:center">الإخلاص للحلول المحاسبية</h2>
-<h3 style="text-align:center">كشف حساب</h3>
-<p>اسم الحساب: <b id="printName"></b></p>
-<p>رقم الحساب: <b id="printNumber"></b></p>
-<p>الفترة: <b id="printPeriod"></b></p>
-</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>رقم الحركة</th>
+            <th>تفاصيل الحركة</th>
+            <th>التاريخ</th>
+            <th>المبلغ</th>
+            <th class="col-fees">الأجور</th>
+            <th>نوع الحركة</th>
+            <th>الرصيد التراكمي</th>
+            <th class="no-print col-audit">التدقيق</th>
+            <th class="no-print">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="movementsTable"></tbody>
+      </table>
+    </div>
 
-<div class="table-wrap">
-<table>
-<thead><tr>
-<th>رقم الحركة</th><th>تفاصيل الحركة</th><th>التاريخ</th>
-<th>المبلغ</th><th>الأجور</th><th>نوع الحركة</th>
-<th>الرصيد التراكمي</th><th class="no-print">التدقيق</th><th class="no-print">حذف</th>
-</tr></thead>
-<tbody id="movementsTable"></tbody>
-</table>
-</div>
+    <p class="no-print" style="font-size:12px;color:#7b8a9f;margin-top:12px">
+      💡 يمكنك التعديل عبر زر <strong>تعديل</strong> أو بالنقر المزدوج على الخلية. تعديل الحركة يلغي التدقيق تلقائياً.
+    </p>
 
-<p class="no-print" style="font-size:12px;color:#8993a2">💡 اضغط مرتين على الخلية لتعديلها. تعديل الحركة يلغي التدقيق تلقائياً.</p>
-<div id="printFooter" class="hidden" style="margin-top:20px;text-align:left">الرصيد النهائي: <b id="printBalance"></b></div>
-</div>
+    <div class="print-sheet print-footer" id="printFooter">
+      <span>الرصيد النهائي: <b id="printFooterBalance"></b></span>
+      <span id="printFooterBrand">الإخلاص للحلول المحاسبية</span>
+    </div>
+  </div>
 </section>
 </div>
 
 <footer>الإخلاص للحلول المحاسبية © 2026</footer>
+<div class="toast" id="toast"></div>
 
-<!-- إضافة حساب -->
+<!-- إضافة / تعديل حساب -->
 <div class="modal-bg hidden" id="accountModal">
-<div class="modal">
-<h3>＋ إضافة حساب جديد</h3>
-<div class="field"><label>اسم الحساب</label><input id="newName"></div>
-<div class="field"><label>الرصيد السابق</label><input id="newBalance" type="number" min="0" step="any"></div>
-<div class="field"><label>نوع الرصيد</label>
-<select id="newType"><option value="لنا">لنا</option><option value="لكم">لكم</option></select>
-</div>
-<div class="modal-actions">
-<button class="btn primary" onclick="saveAccount()">حفظ</button>
-<button class="btn light" onclick="closeModal('accountModal')">إلغاء</button>
-</div>
-</div>
+  <div class="modal">
+    <h3 id="accountModalTitle">＋ إضافة حساب جديد</h3>
+    <div class="field"><label>اسم الحساب</label><input id="newName" placeholder="مثال: كروب الوعد"></div>
+    <div class="field"><label>الرصيد السابق</label><input id="newBalance" type="number" min="0" step="any" placeholder="0.00"></div>
+    <div class="field">
+      <label>نوع الرصيد السابق</label>
+      <select id="newType">
+        <option value="لنا">لنا</option>
+        <option value="لكم">لكم</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="saveAccount()">حفظ</button>
+      <button class="btn light" onclick="closeModal('accountModal')">إلغاء</button>
+    </div>
+  </div>
 </div>
 
-<!-- تسجيل الحركة -->
+<!-- تسجيل / تعديل حركة -->
 <div class="modal-bg hidden" id="movementModal">
-<div class="modal">
-<h3>＋ تسجيل حركة جديدة</h3>
-
-<div class="keyboard-help">
-< b>طريقة الإدخال السريع:</b><br>
-السهم للأسفل أو Tab: الحقل التالي.<br>
-السهم للأعلى: الحقل السابق.<br>
-1 = لنا | 2 = لكم.<br>
-Enter = حفظ الحركة مباشرة.<br>
-التاريخ اختياري، وإذا تركته فارغاً يُعتمد تاريخ اليوم.
+  <div class="modal">
+    <h3 id="movementModalTitle">＋ تسجيل حركة جديدة</h3>
+    <div class="keyboard-help">
+      <b>طريقة الإدخال السريع:</b><br>
+      الأسهم للأسفل/الأعلى أو Tab للتنقل بين الحقول.<br>
+      <b>1</b> = لنا | <b>2</b> = لكم | <b>Enter</b> = حفظ مباشر.<br>
+      التاريخ اختياري، وإذا تُرك فارغاً يُعتمد تاريخ اليوم.
+    </div>
+    <div class="field"><label>تفاصيل الحركة</label><input id="moveDetails" placeholder="اكتب تفاصيل الحركة..." autocomplete="off"></div>
+    <div class="field"><label>التاريخ (اختياري)</label><input id="moveDate" type="date"></div>
+    <div class="field"><label>المبلغ</label><input id="moveAmount" type="number" min="0" step="any" placeholder="المبلغ"></div>
+    <div class="field"><label>الأجور</label><input id="moveFees" type="number" min="0" step="any" value="0"></div>
+    <div class="field"><label>نوع الحركة (1 = لنا / 2 = لكم)</label><input id="moveType" type="text" inputmode="numeric" placeholder="1 أو 2" maxlength="1" autocomplete="off"></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="saveMoveBtn" onclick="saveMovement()">حفظ الحركة ↵</button>
+      <button class="btn light" onclick="closeModal('movementModal')">إغلاق</button>
+    </div>
+  </div>
 </div>
 
-<div class="field">
-<label>تفاصيل الحركة</label>
-<input id="moveDetails" placeholder="اكتب تفاصيل الحركة..." autocomplete="off">
-</div>
-
-<div class="field">
-<label>التاريخ (اختياري)</label>
-<input id="moveDate" type="date">
-</div>
-
-<div class="field">
-<label>المبلغ</label>
-<input id="moveAmount" type="number" min="0" step="any" placeholder="المبلغ">
-</div>
-
-<div class="field">
-<label>الأجور</label>
-<input id="moveFees" type="number" min="0" step="any" value="0">
-</div>
-
-<div class="field">
-<label>نوع الحركة (1 = لنا / 2 = لكم)</label>
-<input id="moveType" type="text" inputmode="numeric" placeholder="1 أو 2" maxlength="1" autocomplete="off">
-</div>
-
-<div class="modal-actions">
-<button class="btn primary" onclick="saveMovement()">حفظ الحركة ↵</button>
-<button class="btn light" onclick="closeModal('movementModal')">إغلاق</button>
-</div>
-</div>
-</div>
-
-<!-- المطابقة -->
+<!-- معاينة المطابقة -->
 <div class="modal-bg hidden" id="matchModal">
-<div class="modal">
-<h3>📋 مطابقة الأرصدة</h3>
-<div class="field">
-<label>تاريخ المطابقة</label>
-<input type="date" id="matchDate" onchange="updateMatchPreview()">
+  <div class="modal">
+    <h3>📋 معاينة مطابقة الأرصدة</h3>
+    <div class="field"><label>تاريخ المطابقة</label><input type="date" id="matchDate" onchange="updateMatchPreview()"></div>
+    <div class="match-preview" id="matchPreview"></div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="copyMatchDirect()">📋 نسخ فوراً</button>
+      <button class="btn light" onclick="closeModal('matchModal')">إغلاق</button>
+    </div>
+  </div>
 </div>
-<div class="match-preview" id="matchPreview"></div>
-<div class="modal-actions">
-<button class="btn primary" onclick="copyMatch()">📋 نسخ المطابقة</button>
-<button class="btn light" onclick="closeModal('matchModal')">إغلاق</button>
-</div>
-</div>
+
+<!-- الإعدادات -->
+<div class="modal-bg hidden" id="settingsModal">
+  <div class="modal">
+    <h3>⚙️ إعدادات النظام</h3>
+    <div class="field"><label>اسم المكتب / العنوان</label><input id="cfgBrandName"></div>
+    <div class="field"><label>الوصف المختصر</label><input id="cfgSubtitle"></div>
+    <div class="field"><label>العملة في رسالة المطابقة</label><input id="cfgCurrency" placeholder="دولار"></div>
+    <div class="field">
+      <label>بداية تسلسل أرقام الحسابات</label>
+      <input id="cfgStartNumber" type="number" min="1" step="1">
+    </div>
+    <label class="check-row"><input type="checkbox" id="cfgShowFees"> إظهار عمود الأجور في الطباعة</label>
+    <label class="check-row"><input type="checkbox" id="cfgShowAudit"> إظهار عمود التدقيق في الطباعة</label>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="saveSettings()">حفظ الإعدادات</button>
+      <button class="btn info" onclick="exportBackup()">تصدير JSON</button>
+      <button class="btn light" onclick="document.getElementById('importFile').click()">استيراد</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)">
+    </div>
+    <div class="modal-actions">
+      <button class="btn orange" onclick="renumberAccounts()">إعادة ترقيم الحسابات تسلسلياً</button>
+      <button class="btn light" onclick="closeModal('settingsModal')">إغلاق</button>
+    </div>
+  </div>
 </div>
 
 <script>
 const STORAGE_KEY='alikhlas_accounts_v1';
+const SETTINGS_KEY='alikhlas_settings_v1';
+
+const defaultSettings={
+  brandName:'الإخلاص للحلول المحاسبية',
+  subtitle:'نظام إدارة الحسابات وكشوف الحسابات',
+  currency:'دولار',
+  startNumber:1,
+  showFeesInPrint:true,
+  showAuditInPrint:false
+};
+
+const storedSettings=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');
+let settings={...defaultSettings,...storedSettings};
+if(!storedSettings.startNumber)settings.startNumber=1;
+
 let accounts=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
 let currentAccountId=null;
+let editingAccountId=null;
+let editingMovementId=null;
 
-accounts.forEach(a=>{
-if(!Array.isArray(a.movements))a.movements=[];
-});
+accounts.forEach(a=>{ if(!Array.isArray(a.movements))a.movements=[]; });
 
-let savedNext=Number(localStorage.getItem('alikhlas_next_account')||1001);
-let highestNumber=Math.max(1000,...accounts.map(a=>Number(a.number)||0));
-let nextAccountNumber=Math.max(savedNext,highestNumber+1);
+function normalizeSequence(){
+  const start=Math.max(1,Number(settings.startNumber)||1);
+  const maxExisting=accounts.reduce((max,a)=>Math.max(max,Number(a.number)||0),0);
+  if(maxExisting===0)return start;
+  return Math.max(start,maxExisting+1);
+}
+
+let nextAccountNumber=normalizeSequence();
+
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t=setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+function applySettingsToUI(){
+  document.getElementById('brandTitle').textContent=settings.brandName.replace('للحلول المحاسبية','| الحلول المحاسبية');
+  document.getElementById('brandSubtitle').textContent=settings.subtitle;
+  document.getElementById('printBrandName').textContent=settings.brandName;
+  document.getElementById('printFooterBrand').textContent=settings.brandName;
+  document.title=settings.brandName;
+
+  document.querySelectorAll('.col-fees').forEach(el=>{
+    el.classList.toggle('no-print',!settings.showFeesInPrint);
+  });
+}
 
 function saveData(){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(accounts));
-localStorage.setItem('alikhlas_next_account',nextAccountNumber);
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(accounts));
+  localStorage.setItem('alikhlas_next_account',String(nextAccountNumber));
+  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
 }
 
 function formatNumber(n){
-return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 
 function balanceType(n){return n>0?'لنا':n<0?'لكم':'متوازن';}
 
 function getBalance(a){
-let balance=Number(a.openingBalance||0)*(a.openingType==='لكم'?-1:1);
-[...a.movements].sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id).forEach(m=>{
-balance+=(m.type==='لنا'?1:-1)*(Number(m.amount)+Number(m.fees));
-});
-return balance;
+  let balance=Number(a.openingBalance||0)*(a.openingType==='لكم'?-1:1);
+  [...a.movements].sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id).forEach(m=>{
+    balance+=(m.type==='لنا'?1:-1)*(Number(m.amount)+Number(m.fees));
+  });
+  return balance;
 }
 
 function renderAccounts(){
-const search=document.getElementById('accountSearch').value.trim().toLowerCase();
-const list=[...accounts].sort((a,b)=>b.number-a.number).filter(a=>
-String(a.number).includes(search)||a.name.toLowerCase().includes(search)
-);
+  const search=document.getElementById('accountSearch').value.trim().toLowerCase();
+  const list=[...accounts]
+    .sort((a,b)=>Number(a.number)-Number(b.number))
+    .filter(a=>String(a.number).includes(search)||a.name.toLowerCase().includes(search));
 
-document.getElementById('totalAccounts').textContent=accounts.length;
-document.getElementById('lanaCount').textContent=accounts.filter(a=>getBalance(a)>0).length;
-document.getElementById('lakomCount').textContent=accounts.filter(a=>getBalance(a)<0).length;
-document.getElementById('accountCount').textContent=list.length+' حساب';
+  let lanaSum=0,lakomSum=0,lanaCnt=0,lakomCnt=0,netSum=0;
+  accounts.forEach(a=>{
+    const b=getBalance(a);
+    netSum+=b;
+    if(b>0){lanaSum+=b;lanaCnt++;}
+    else if(b<0){lakomSum+=Math.abs(b);lakomCnt++;}
+  });
 
-const table=document.getElementById('accountsTable');
-table.innerHTML='';
+  document.getElementById('totalAccounts').textContent=accounts.length;
+  document.getElementById('accountCount').textContent=list.length+' معروض';
+  document.getElementById('lanaTotal').textContent=formatNumber(lanaSum);
+  document.getElementById('lanaCount').textContent=lanaCnt+' حساب';
+  document.getElementById('lakomTotal').textContent=formatNumber(lakomSum);
+  document.getElementById('lakomCount').textContent=lakomCnt+' حساب';
 
-if(!list.length){
-table.innerHTML='<tr><td colspan="5" class="empty">لا توجد حسابات</td></tr>';
-return;
+  const netEl=document.getElementById('netTotal');
+  netEl.textContent=formatNumber(Math.abs(netSum));
+  netEl.className=netSum>0?'lana':netSum<0?'lakom':'zero';
+  document.getElementById('netType').textContent=balanceType(netSum);
+
+  const minNum=accounts.length?Math.min(...accounts.map(a=>Number(a.number))):settings.startNumber;
+  const maxNum=accounts.length?Math.max(...accounts.map(a=>Number(a.number))):settings.startNumber;
+  document.getElementById('sequenceInfo').textContent=`التسلسل: ${minNum} – ${maxNum} | التالي: ${nextAccountNumber}`;
+
+  const table=document.getElementById('accountsTable');
+  table.innerHTML='';
+
+  if(!list.length){
+    table.innerHTML='<tr><td colspan="5" class="empty">لا توجد حسابات مطابقة</td></tr>';
+    return;
+  }
+
+  list.forEach(a=>{
+    const b=getBalance(a);
+    const tr=document.createElement('tr');
+    tr.className='account-row';
+
+    const tdNum=document.createElement('td');
+    tdNum.textContent=a.number;
+    tdNum.className='number';
+
+    const tdName=document.createElement('td');
+    tdName.textContent=a.name;
+    tdName.className='name';
+
+    const tdBal=document.createElement('td');
+    tdBal.textContent=formatNumber(Math.abs(b));
+    tdBal.className='number '+(b>0?'lana':b<0?'lakom':'zero');
+
+    const tdType=document.createElement('td');
+    const tag=document.createElement('span');
+    tag.className='tag '+(b>0?'lana':b<0?'lakom':'zero');
+    tag.textContent=balanceType(b);
+    tdType.appendChild(tag);
+
+    const tdAct=document.createElement('td');
+    tdAct.className='actions-cell';
+
+    const openBtn=document.createElement('button');
+    openBtn.className='icon-btn light';
+    openBtn.textContent='فتح';
+    openBtn.onclick=e=>{e.stopPropagation();openAccount(a.id);};
+
+    const editBtn=document.createElement('button');
+    editBtn.className='icon-btn info';
+    editBtn.textContent='تعديل';
+    editBtn.onclick=e=>{e.stopPropagation();openAccountModal(a.id);};
+
+    const delBtn=document.createElement('button');
+    delBtn.className='icon-btn danger';
+    delBtn.textContent='حذف';
+    delBtn.onclick=e=>{e.stopPropagation();deleteAccount(a.id);};
+
+    tdAct.append(openBtn,editBtn,delBtn);
+    tr.append(tdNum,tdName,tdBal,tdType,tdAct);
+    tr.onclick=()=>openAccount(a.id);
+    table.appendChild(tr);
+  });
 }
 
-list.forEach(a=>{
-const b=getBalance(a);
-const tr=document.createElement('tr');
-tr.className='account-row';
-
-const cells=[[a.number,'number'],[a.name,'name'],[formatNumber(Math.abs(b)),b>0?'lana':b<0?'lakom':'zero'],[balanceType(b),'']];
-
-cells.forEach(([v,c],i)=>{
-const td=document.createElement('td');
-td.textContent=v;
-td.className=c;
-if(i===3){
-const tag=document.createElement('span');
-tag.className='tag '+(b>0?'lana':b<0?'lakom':'zero');
-tag.textContent=v;
-td.innerHTML='';
-td.appendChild(tag);
-}
-tr.appendChild(td);
-});
-
-const td=document.createElement('td');
-const open=document.createElement('button');
-open.className='icon-btn light';
-open.textContent='فتح';
-open.onclick=e=>{e.stopPropagation();openAccount(a.id);};
-
-const del=document.createElement('button');
-del.className='icon-btn danger';
-del.textContent='حذف';
-del.onclick=e=>{e.stopPropagation();deleteAccount(a.id);};
-
-td.append(open,del);
-tr.appendChild(td);
-tr.onclick=()=>openAccount(a.id);
-table.appendChild(tr);
-});
-}
-
-function openAccountModal(){
-document.getElementById('newName').value='';
-document.getElementById('newBalance').value='';
-document.getElementById('newType').value='لنا';
-document.getElementById('accountModal').classList.remove('hidden');
-document.getElementById('newName').focus();
+function openAccountModal(editId=null){
+  editingAccountId=editId;
+  const modalTitle=document.getElementById('accountModalTitle');
+  if(editId){
+    const a=accounts.find(x=>x.id===editId);
+    if(!a)return;
+    modalTitle.textContent=`✏️ تعديل الحساب (${a.number})`;
+    document.getElementById('newName').value=a.name;
+    document.getElementById('newBalance').value=a.openingBalance||0;
+    document.getElementById('newType').value=a.openingType||'لنا';
+  }else{
+    modalTitle.textContent='＋ إضافة حساب جديد';
+    document.getElementById('newName').value='';
+    document.getElementById('newBalance').value='';
+    document.getElementById('newType').value='لنا';
+  }
+  document.getElementById('accountModal').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('newName').focus(),50);
 }
 
 function saveAccount(){
-const name=document.getElementById('newName').value.trim();
-const raw=document.getElementById('newBalance').value;
-const balance=raw===''?0:Number(raw);
+  const name=document.getElementById('newName').value.trim();
+  const raw=document.getElementById('newBalance').value;
+  const balance=raw===''?0:Number(raw);
+  const type=document.getElementById('newType').value;
 
-if(!name)return alert('يرجى إدخال اسم الحساب');
-if(!Number.isFinite(balance)||balance<0)return alert('الرصيد غير صحيح');
+  if(!name)return showToast('يرجى إدخال اسم الحساب');
+  if(!Number.isFinite(balance)||balance<0)return showToast('الرصيد غير صحيح');
 
-accounts.push({
-id:Date.now()+Math.random(),
-number:nextAccountNumber++,
-name,
-openingBalance:balance,
-openingType:document.getElementById('newType').value,
-movements:[]
-});
+  if(editingAccountId){
+    const a=accounts.find(x=>x.id===editingAccountId);
+    if(!a)return;
+    a.name=name;
+    a.openingBalance=balance;
+    a.openingType=type;
+    if(currentAccountId===a.id){
+      document.getElementById('detailName').textContent=a.name;
+      renderMovements();
+    }
+    showToast('تم تحديث بيانات الحساب');
+  }else{
+    const number=nextAccountNumber++;
+    accounts.push({
+      id:Date.now()+Math.random(),
+      number,
+      name,
+      openingBalance:balance,
+      openingType:type,
+      movements:[]
+    });
+    showToast(`تم إنشاء الحساب رقم ${number}`);
+  }
 
-saveData();
-closeModal('accountModal');
-renderAccounts();
+  saveData();
+  closeModal('accountModal');
+  renderAccounts();
 }
 
 function deleteAccount(id){
-if(!confirm('هل تريد حذف الحساب وجميع حركاته؟'))return;
-accounts=accounts.filter(x=>x.id!==id);
-saveData();
-renderAccounts();
+  if(!confirm('هل تريد حذف الحساب وجميع حركاته؟'))return;
+  accounts=accounts.filter(x=>x.id!==id);
+  nextAccountNumber=normalizeSequence();
+  saveData();
+  renderAccounts();
+  showToast('تم حذف الحساب');
+}
+
+function renumberAccounts(){
+  if(!confirm('سيتم إعادة ترقيم جميع الحسابات تسلسلياً (1، 2، 3...). هل تتابع؟'))return;
+  let num=Math.max(1,Number(settings.startNumber)||1);
+  [...accounts].sort((a,b)=>Number(a.number)-Number(b.number)).forEach(a=>{
+    a.number=num++;
+  });
+  nextAccountNumber=num;
+  saveData();
+  renderAccounts();
+  showToast('تم إعادة ترقيم الحسابات تسلسلياً');
 }
 
 function openAccount(id){
-currentAccountId=id;
-const a=accounts.find(x=>x.id===id);
-if(!a)return;
-
-document.getElementById('homePage').classList.add('hidden');
-document.getElementById('detailPage').classList.remove('hidden');
-document.getElementById('detailNumber').textContent=a.number;
-document.getElementById('detailName').textContent=a.name;
-document.getElementById('movementSearch').value='';
-document.getElementById('dateFrom').value='';
-document.getElementById('dateTo').value='';
-renderMovements();
+  currentAccountId=id;
+  const a=accounts.find(x=>x.id===id);
+  if(!a)return;
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('detailPage').classList.remove('hidden');
+  document.getElementById('detailNumber').textContent=a.number;
+  document.getElementById('detailName').textContent=a.name;
+  document.getElementById('movementSearch').value='';
+  document.getElementById('dateFrom').value='';
+  document.getElementById('dateTo').value='';
+  renderMovements();
 }
 
 function showHome(){
-document.getElementById('detailPage').classList.add('hidden');
-document.getElementById('homePage').classList.remove('hidden');
-renderAccounts();
+  document.getElementById('detailPage').classList.add('hidden');
+  document.getElementById('homePage').classList.remove('hidden');
+  renderAccounts();
 }
 
 function localDate(){
-const d=new Date();
-return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-
-// فتح نافذة الحركة مع سطر فارغ
-function openMovementModal(){
-resetMovementFields();
-document.getElementById('movementModal').classList.remove('hidden');
-setTimeout(()=>document.getElementById('moveDetails').focus(),100);
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
 function resetMovementFields(){
-document.getElementById('moveDetails').value='';
-document.getElementById('moveDate').value='';
-document.getElementById('moveAmount').value='';
-document.getElementById('moveFees').value='0';
-document.getElementById('moveType').value='';
+  document.getElementById('moveDetails').value='';
+  document.getElementById('moveDate').value='';
+  document.getElementById('moveAmount').value='';
+  document.getElementById('moveFees').value='0';
+  document.getElementById('moveType').value='';
 }
 
-// ترتيب الحقول
-const movementFields=[
-'moveDetails',
-'moveDate',
-'moveAmount',
-'moveFees',
-'moveType'
-];
+function openMovementModal(editId=null){
+  editingMovementId=editId;
+  const title=document.getElementById('movementModalTitle');
+  const btn=document.getElementById('saveMoveBtn');
+
+  if(editId){
+    const a=accounts.find(x=>x.id===currentAccountId);
+    const m=a?.movements.find(x=>x.id===editId);
+    if(!m)return;
+    title.textContent=`✏️ تعديل القيد رقم #${m.id}`;
+    btn.textContent='حفظ التعديل ↵';
+    document.getElementById('moveDetails').value=m.details;
+    document.getElementById('moveDate').value=m.date;
+    document.getElementById('moveAmount').value=m.amount;
+    document.getElementById('moveFees').value=m.fees;
+    document.getElementById('moveType').value=m.type==='لنا'?'1':'2';
+  }else{
+    title.textContent='＋ تسجيل حركة جديدة';
+    btn.textContent='حفظ الحركة ↵';
+    resetMovementFields();
+  }
+  document.getElementById('movementModal').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('moveDetails').focus(),80);
+}
+
+const movementFields=['moveDetails','moveDate','moveAmount','moveFees','moveType'];
 
 function moveFocus(current,direction){
-const index=movementFields.indexOf(current.id);
-const next=index+direction;
-
-if(next>=0&&next<movementFields.length){
-document.getElementById(movementFields[next]).focus();
-}
+  const idx=movementFields.indexOf(current.id);
+  const next=idx+direction;
+  if(next>=0&&next<movementFields.length)document.getElementById(movementFields[next]).focus();
 }
 
-// اختصارات لوحة المفاتيح
 document.getElementById('movementModal').addEventListener('keydown',function(e){
-const current=e.target;
-
-if(!movementFields.includes(current.id))return;
-
-if(e.key==='Enter'){
-e.preventDefault();
-saveMovement();
-return;
-}
-
-if(e.key==='ArrowDown'||e.key==='ArrowRight'){
-e.preventDefault();
-moveFocus(current,1);
-return;
-}
-
-if(e.key==='ArrowUp'||e.key==='ArrowLeft'){
-e.preventDefault();
-moveFocus(current,-1);
-}
+  const current=e.target;
+  if(!movementFields.includes(current.id))return;
+  if(e.key==='Enter'){e.preventDefault();saveMovement();return;}
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();moveFocus(current,1);return;}
+  if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();moveFocus(current,-1);}
 });
 
-// اختيار نوع الحركة
-document.getElementById('moveType').addEventListener('input',function(){
-if(this.value==='1')this.dataset.type='لنا';
-else if(this.value==='2')this.dataset.type='لكم';
-});
-
-// حفظ الحركة وفتح سطر جديد
 function saveMovement(){
-const a=accounts.find(x=>x.id===currentAccountId);
-if(!a)return;
+  const a=accounts.find(x=>x.id===currentAccountId);
+  if(!a)return;
 
-const details=document.getElementById('moveDetails').value.trim();
-const dateInput=document.getElementById('moveDate').value;
-const date=dateInput||localDate();
-const raw=document.getElementById('moveAmount').value;
-const amount=Number(raw);
-const feesRaw=document.getElementById('moveFees').value;
-const fees=feesRaw===''?0:Number(feesRaw);
-const typeInput=document.getElementById('moveType').value.trim();
+  const details=document.getElementById('moveDetails').value.trim();
+  const date=document.getElementById('moveDate').value||localDate();
+  const rawAmount=document.getElementById('moveAmount').value;
+  const amount=Number(rawAmount);
+  const rawFees=document.getElementById('moveFees').value;
+  const fees=rawFees===''?0:Number(rawFees);
+  const typeInput=document.getElementById('moveType').value.trim();
 
-if(!details){
-alert('يرجى إدخال تفاصيل الحركة');
-document.getElementById('moveDetails').focus();
-return;
+  if(!details){showToast('يرجى إدخال تفاصيل الحركة');document.getElementById('moveDetails').focus();return;}
+  if(rawAmount===''||!Number.isFinite(amount)||amount<=0){showToast('يرجى إدخال مبلغ صحيح');document.getElementById('moveAmount').focus();return;}
+  if(!Number.isFinite(fees)||fees<0){showToast('الأجور غير صحيحة');document.getElementById('moveFees').focus();return;}
+
+  let type;
+  if(typeInput==='1')type='لنا';
+  else if(typeInput==='2')type='لكم';
+  else{showToast('اختر 1 = لنا أو 2 = لكم');document.getElementById('moveType').focus();return;}
+
+  if(editingMovementId){
+    const m=a.movements.find(x=>x.id===editingMovementId);
+    if(!m)return;
+    Object.assign(m,{details,date,amount,fees,type,audited:false});
+    saveData();
+    renderMovements();
+    renderAccounts();
+    closeModal('movementModal');
+    showToast('تم تعديل القيد وإلغاء تدقيقه');
+    return;
+  }
+
+  const id=Math.max(0,...a.movements.map(m=>m.id))+1;
+  a.movements.push({id,details,date,amount,fees,type,audited:false});
+  saveData();
+  renderMovements();
+  renderAccounts();
+  resetMovementFields();
+  document.getElementById('moveDetails').focus();
+  showToast(`تم تسجيل القيد #${id}`);
 }
 
-if(raw===''||!Number.isFinite(amount)||amount<=0){
-alert('يرجى إدخال مبلغ صحيح');
-document.getElementById('moveAmount').focus();
-return;
-}
-
-if(!Number.isFinite(fees)||fees<0){
-alert('الأجور غير صحيحة');
-document.getElementById('moveFees').focus();
-return;
-}
-
-let type;
-
-if(typeInput==='1')type='لنا';
-else if(typeInput==='2')type='لكم';
-else{
-alert('اختر نوع الحركة: 1 = لنا أو 2 = لكم');
-document.getElementById('moveType').focus();
-return;
-}
-
-const id=Math.max(0,...a.movements.map(m=>m.id))+1;
-
-a.movements.push({
-id,
-details,
-date,
-amount,
-fees,
-type,
-audited:false
-});
-
-saveData();
-renderMovements();
-renderAccounts();
-
-// إبقاء النافذة مفتوحة وإعداد حركة جديدة
-resetMovementFields();
-document.getElementById('moveDetails').focus();
-}
-
-// تصفية الحركات
 function clearDateFilter(){
-document.getElementById('dateFrom').value='';
-document.getElementById('dateTo').value='';
-renderMovements();
+  document.getElementById('dateFrom').value='';
+  document.getElementById('dateTo').value='';
+  renderMovements();
 }
 
 function renderMovements(){
-const a=accounts.find(x=>x.id===currentAccountId);
-if(!a)return;
+  const a=accounts.find(x=>x.id===currentAccountId);
+  if(!a)return;
 
-const all=[...a.movements].sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id);
-let balance=Number(a.openingBalance||0)*(a.openingType==='لكم'?-1:1);
+  const all=[...a.movements].sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id);
+  let balance=Number(a.openingBalance||0)*(a.openingType==='لكم'?-1:1);
 
-const calculated=all.map(m=>{
-balance+=(m.type==='لنا'?1:-1)*(Number(m.amount)+Number(m.fees));
-return {...m,balance};
-});
+  const calculated=all.map(m=>{
+    balance+=(m.type==='لنا'?1:-1)*(Number(m.amount)+Number(m.fees));
+    return {...m,balance};
+  });
 
-const final=getBalance(a);
-document.getElementById('finalBalance').textContent=formatNumber(Math.abs(final));
-document.getElementById('finalBalance').className=final>0?'lana':final<0?'lakom':'zero';
-document.getElementById('finalType').textContent=balanceType(final);
+  const final=getBalance(a);
+  const fb=document.getElementById('finalBalance');
+  fb.textContent=formatNumber(Math.abs(final));
+  fb.className=final>0?'lana':final<0?'lakom':'zero';
+  const ft=document.getElementById('finalType');
+  ft.textContent=balanceType(final);
+  ft.className='tag '+(final>0?'lana':final<0?'lakom':'zero');
 
-const search=document.getElementById('movementSearch').value.trim().toLowerCase();
-const from=document.getElementById('dateFrom').value;
-const to=document.getElementById('dateTo').value;
+  const search=document.getElementById('movementSearch').value.trim().toLowerCase();
+  const from=document.getElementById('dateFrom').value;
+  const to=document.getElementById('dateTo').value;
 
-if(from&&to&&from>to){
-document.getElementById('movementsTable').innerHTML='<tr><td colspan="9" class="empty">تاريخ البداية يجب ألا يكون بعد تاريخ النهاية</td></tr>';
-return;
+  const table=document.getElementById('movementsTable');
+  if(from&&to&&from>to){
+    table.innerHTML='<tr><td colspan="9" class="empty">تاريخ البداية يجب ألا يكون بعد تاريخ النهاية</td></tr>';
+    return;
+  }
+
+  const filtered=calculated.filter(m=>
+    (!from||m.date>=from)&&(!to||m.date<=to)&&
+    (String(m.id).includes(search)||m.details.toLowerCase().includes(search)||
+     m.date.includes(search)||String(m.amount).includes(search)||
+     String(m.fees).includes(search)||m.type.includes(search))
+  ).reverse();
+
+  table.innerHTML='';
+  if(!filtered.length){
+    table.innerHTML='<tr><td colspan="9" class="empty">لا توجد حركات مطابقة</td></tr>';
+    return;
+  }
+
+  filtered.forEach(m=>{
+    const tr=document.createElement('tr');
+    if(m.audited)tr.classList.add('audited');
+
+    function cell(value,field,editable=true){
+      const td=document.createElement('td');
+      td.textContent=value;
+      if(field==='fees'&&!settings.showFeesInPrint)td.classList.add('col-fees','no-print');
+      if(editable){
+        td.classList.add('editable');
+        td.title='اضغط مرتين للتعديل السريع';
+        td.ondblclick=()=>editCell(td,a,m.id,field);
+      }
+      return td;
+    }
+
+    tr.appendChild(cell(m.id,'id',false));
+    tr.appendChild(cell(m.details,'details'));
+    tr.appendChild(cell(m.date,'date'));
+    tr.appendChild(cell(formatNumber(m.amount),'amount'));
+    tr.appendChild(cell(formatNumber(m.fees),'fees'));
+
+    const tdType=cell(m.type,'type');
+    tdType.classList.add(m.type==='لنا'?'lana':'lakom');
+    tr.appendChild(tdType);
+
+    const tdBal=cell((m.balance<0?'-':'+')+formatNumber(Math.abs(m.balance))+' '+balanceType(m.balance),'balance',false);
+    tdBal.classList.add(m.balance>0?'lana':m.balance<0?'lakom':'zero');
+    tr.appendChild(tdBal);
+
+    const tdAudit=document.createElement('td');
+    tdAudit.className=settings.showAuditInPrint?'col-audit':'no-print col-audit';
+    const cb=document.createElement('input');
+    cb.type='checkbox';
+    cb.className='audit';
+    cb.checked=m.audited;
+    cb.onchange=()=>{
+      const orig=a.movements.find(x=>x.id===m.id);
+      orig.audited=cb.checked;
+      saveData();
+      renderMovements();
+    };
+    tdAudit.appendChild(cb);
+    tr.appendChild(tdAudit);
+
+    const tdAct=document.createElement('td');
+    tdAct.className='no-print actions-cell';
+
+    const editBtn=document.createElement('button');
+    editBtn.className='icon-btn info';
+    editBtn.textContent='تعديل';
+    editBtn.onclick=()=>openMovementModal(m.id);
+
+    const delBtn=document.createElement('button');
+    delBtn.className='icon-btn danger';
+    delBtn.textContent='حذف';
+    delBtn.onclick=()=>{
+      if(!confirm('هل تريد حذف الحركة؟'))return;
+      a.movements=a.movements.filter(x=>x.id!==m.id);
+      saveData();
+      renderMovements();
+      renderAccounts();
+      showToast('تم حذف الحركة');
+    };
+    tdAct.append(editBtn,delBtn);
+    tr.appendChild(tdAct);
+    table.appendChild(tr);
+  });
 }
 
-const filtered=calculated.filter(m=>
-(!from||m.date>=from)&&(!to||m.date<=to)&&
-(String(m.id).includes(search)||
-m.details.toLowerCase().includes(search)||
-m.date.includes(search)||
-String(m.amount).includes(search)||
-String(m.fees).includes(search)||
-m.type.includes(search))
-).reverse();
-
-const table=document.getElementById('movementsTable');
-table.innerHTML='';
-
-if(!filtered.length){
-table.innerHTML='<tr><td colspan="9" class="empty">لا توجد حركات مطابقة</td></tr>';
-return;
-}
-
-filtered.forEach(m=>{
-const tr=document.createElement('tr');
-if(m.audited)tr.classList.add('audited');
-
-function cell(value,field,editable=true){
-const td=document.createElement('td');
-td.textContent=value;
-if(editable){
-td.classList.add('editable');
-td.title='اضغط مرتين للتعديل';
-td.ondblclick=()=>editCell(td,a,m.id,field);
-}
-return td;
-}
-
-tr.appendChild(cell(m.id,'id',false));
-tr.appendChild(cell(m.details,'details'));
-tr.appendChild(cell(m.date,'date'));
-tr.appendChild(cell(formatNumber(m.amount),'amount'));
-tr.appendChild(cell(formatNumber(m.fees),'fees'));
-
-const type=cell(m.type,'type');
-type.classList.add(m.type==='لنا'?'lana':'lakom');
-tr.appendChild(type);
-
-const b=cell((m.balance<0?'-':'+')+formatNumber(Math.abs(m.balance))+' '+balanceType(m.balance),'balance',false);
-b.classList.add(m.balance>0?'lana':m.balance<0?'lakom':'zero');
-tr.appendChild(b);
-
-const audit=document.createElement('td');
-const checkbox=document.createElement('input');
-checkbox.type='checkbox';
-checkbox.className='audit';
-checkbox.checked=m.audited;
-checkbox.onchange=()=>{
-const original=a.movements.find(x=>x.id===m.id);
-original.audited=checkbox.checked;
-saveData();
-renderMovements();
-};
-audit.appendChild(checkbox);
-tr.appendChild(audit);
-
-const del=document.createElement('td');
-const button=document.createElement('button');
-button.className='icon-btn danger';
-button.textContent='حذف';
-button.onclick=()=>{
-if(!confirm('هل تريد حذف الحركة؟'))return;
-a.movements=a.movements.filter(x=>x.id!==m.id);
-saveData();
-renderMovements();
-renderAccounts();
-};
-del.appendChild(button);
-tr.appendChild(del);
-table.appendChild(tr);
-});
-}
-
-// تعديل الحركات
 function editCell(td,a,id,field){
-if(['id','balance'].includes(field)||td.querySelector('input,select'))return;
-const m=a.movements.find(x=>x.id===id);
-if(!m)return;
+  if(['id','balance'].includes(field)||td.querySelector('input,select'))return;
+  const m=a.movements.find(x=>x.id===id);
+  if(!m)return;
 
-const old=m[field];
-let input;
+  let input;
+  if(field==='type'){
+    input=document.createElement('select');
+    ['لنا','لكم'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;input.appendChild(o);});
+    input.value=m[field];
+  }else{
+    input=document.createElement('input');
+    input.type=field==='date'?'date':['amount','fees'].includes(field)?'number':'text';
+    if(['amount','fees'].includes(field)){input.min='0';input.step='any';}
+    input.value=m[field];
+  }
+  input.style.width='100%';
+  td.innerHTML='';
+  td.appendChild(input);
+  input.focus();
 
-if(field==='type'){
-input=document.createElement('select');
-['لنا','لكم'].forEach(v=>{
-const o=document.createElement('option');
-o.value=v;o.textContent=v;input.appendChild(o);
-});
-input.value=old;
-}else{
-input=document.createElement('input');
-input.type=field==='date'?'date':['amount','fees'].includes(field)?'number':'text';
-if(['amount','fees'].includes(field)){input.min='0';input.step='any';}
-input.value=old;
+  let done=false;
+  function finish(save){
+    if(done)return;
+    done=true;
+    if(save){
+      let v=input.value;
+      if(field==='details'&&!v.trim())return renderMovements();
+      if(field==='date'&&!v)return renderMovements();
+      if(['amount','fees'].includes(field)){
+        if(v===''||!Number.isFinite(Number(v))||Number(v)<0)return renderMovements();
+        v=Number(v);
+      }
+      m[field]=v;
+      m.audited=false;
+      saveData();
+      showToast('تم تحديث القيد');
+    }
+    renderMovements();
+    renderAccounts();
+  }
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Enter')finish(true);
+    if(e.key==='Escape')finish(false);
+  });
+  input.addEventListener('blur',()=>finish(true));
 }
 
-input.style.width='100%';
-input.style.minWidth='70px';
-td.innerHTML='';
-td.appendChild(input);
-input.focus();
-
-let done=false;
-
-function finish(save){
-if(done)return;
-done=true;
-
-if(save){
-let v=input.value;
-if(field==='details'&&!v.trim())return renderMovements();
-if(field==='date'&&!v)return renderMovements();
-
-if(['amount','fees'].includes(field)){
-if(v===''||!Number.isFinite(Number(v))||Number(v)<0)return renderMovements();
-v=Number(v);
+function getMatchDateTime(dateStr){
+  if(!dateStr)return '';
+  const now=new Date();
+  const time=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  const [y,m,d]=dateStr.split('-');
+  return `${d}/${m}/${y} - ${time}`;
 }
 
-m[field]=v;
-m.audited=false;
-saveData();
-}
+function buildMatchMessage(dateStr){
+  const a=accounts.find(x=>x.id===currentAccountId);
+  if(!a)return '';
+  const b=getBalance(a);
+  const type=b>=0?'لنا':'لكم';
+  const dt=getMatchDateTime(dateStr);
+  const amount=formatNumber(Math.abs(b));
+  const cur=settings.currency||'دولار';
 
-renderMovements();
-renderAccounts();
-}
-
-input.addEventListener('keydown',e=>{
-if(e.key==='Enter')finish(true);
-if(e.key==='Escape')finish(false);
-});
-input.addEventListener('blur',()=>finish(true));
-}
-
-// المطابقة
-function getMatchDateTime(){
-const date=document.getElementById('matchDate').value;
-if(!date)return '';
-
-const now=new Date();
-const time=now.toLocaleTimeString('en-US',{
-hour:'2-digit',
-minute:'2-digit',
-second:'2-digit',
-hour12:true
-});
-
-const parts=date.split('-');
-return `${parts[2]}/${parts[1]}/${parts[0]} - ${time}`;
-}
-
-function matchMessage(){
-const a=accounts.find(x=>x.id===currentAccountId);
-if(!a)return '';
-
-const b=getBalance(a);
-const type=b>=0?'لنا':'لكم';
-const dateTime=getMatchDateTime();
-const amount=formatNumber(Math.abs(b));
-
-return `*الــســلام عــلــيـكـم ورحـمـة الله وبـركـاته*
+  return `*الــســلام عــلــيـكـم ورحـمـة الله وبـركـاته*
 
 *〔 💻 مــطابـقـه الأرصــدة 💻 〕*
 
@@ -748,11 +1010,11 @@ return `*الــســلام عــلــيـكـم ورحـمـة الله و�
 *${a.name}*
 
 *تـاريـخ وسـاعـة المطابقة 🕐:*
-*[${dateTime}]*
+*[${dt}]*
 
 <><><><><><><><><><><><>
 
-*💰 ${type==='لنا'?'لــنــا':'لــكــم'} : {{ ${amount} }} دولار 💵 $*
+*💰 ${type==='لنا'?'لــنــا':'لــكــم'} : {{ ${amount} }} ${cur} 💵 $*
 
 <><><><><><><><><><><><>
 
@@ -760,58 +1022,112 @@ return `*الــســلام عــلــيـكـم ورحـمـة الله و�
 }
 
 function openMatch(){
-document.getElementById('matchDate').value=localDate();
-updateMatchPreview();
-document.getElementById('matchModal').classList.remove('hidden');
+  document.getElementById('matchDate').value=localDate();
+  updateMatchPreview();
+  document.getElementById('matchModal').classList.remove('hidden');
 }
 
 function updateMatchPreview(){
-document.getElementById('matchPreview').textContent=matchMessage();
+  document.getElementById('matchPreview').textContent=buildMatchMessage(document.getElementById('matchDate').value);
 }
 
-async function copyMatch(){
-const message=matchMessage();
-try{
-await navigator.clipboard.writeText(message);
-alert('تم نسخ رسالة المطابقة بنجاح');
-}catch(e){
-const t=document.createElement('textarea');
-t.value=message;
-document.body.appendChild(t);
-t.select();
-document.execCommand('copy');
-t.remove();
-alert('تم نسخ رسالة المطابقة');
-}
+async function copyMatchDirect(){
+  const message=buildMatchMessage(localDate());
+  if(!message)return;
+  try{
+    await navigator.clipboard.writeText(message);
+  }catch{
+    const t=document.createElement('textarea');
+    t.value=message;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+  showToast('تم نسخ المطابقة فوراً ✓');
 }
 
-// الطباعة
 function printStatement(){
-const a=accounts.find(x=>x.id===currentAccountId);
-if(!a)return;
+  const a=accounts.find(x=>x.id===currentAccountId);
+  if(!a)return;
+  const from=document.getElementById('dateFrom').value;
+  const to=document.getElementById('dateTo').value;
+  const b=getBalance(a);
+  const label=formatNumber(Math.abs(b))+' '+balanceType(b);
 
-document.getElementById('printName').textContent=a.name;
-document.getElementById('printNumber').textContent=a.number;
-
-const from=document.getElementById('dateFrom').value;
-const to=document.getElementById('dateTo').value;
-
-document.getElementById('printPeriod').textContent=(from||'البداية')+' إلى '+(to||'النهاية');
-
-const b=getBalance(a);
-document.getElementById('printBalance').textContent=formatNumber(Math.abs(b))+' '+balanceType(b);
-
-document.getElementById('printHeader').classList.remove('hidden');
-document.getElementById('printFooter').classList.remove('hidden');
-window.print();
-document.getElementById('printHeader').classList.add('hidden');
-document.getElementById('printFooter').classList.add('hidden');
+  document.getElementById('printName').textContent=a.name;
+  document.getElementById('printNumber').textContent=a.number;
+  document.getElementById('printPeriod').textContent=(from||'البداية')+' إلى '+(to||'النهاية');
+  document.getElementById('printNow').textContent=new Date().toLocaleString('ar-LB');
+  document.getElementById('printBalance').textContent=label;
+  document.getElementById('printFooterBalance').textContent=label;
+  window.print();
 }
 
-function closeModal(id){
-document.getElementById(id).classList.add('hidden');
+function openSettingsModal(){
+  document.getElementById('cfgBrandName').value=settings.brandName;
+  document.getElementById('cfgSubtitle').value=settings.subtitle;
+  document.getElementById('cfgCurrency').value=settings.currency;
+  document.getElementById('cfgStartNumber').value=settings.startNumber;
+  document.getElementById('cfgShowFees').checked=!!settings.showFeesInPrint;
+  document.getElementById('cfgShowAudit').checked=!!settings.showAuditInPrint;
+  document.getElementById('settingsModal').classList.remove('hidden');
 }
 
+function saveSettings(){
+  settings.brandName=document.getElementById('cfgBrandName').value.trim()||defaultSettings.brandName;
+  settings.subtitle=document.getElementById('cfgSubtitle').value.trim()||defaultSettings.subtitle;
+  settings.currency=document.getElementById('cfgCurrency').value.trim()||defaultSettings.currency;
+  settings.startNumber=Math.max(1,Number(document.getElementById('cfgStartNumber').value)||1);
+  settings.showFeesInPrint=document.getElementById('cfgShowFees').checked;
+  settings.showAuditInPrint=document.getElementById('cfgShowAudit').checked;
+
+  nextAccountNumber=normalizeSequence();
+  saveData();
+  applySettingsToUI();
+  renderAccounts();
+  if(currentAccountId)renderMovements();
+  closeModal('settingsModal');
+  showToast('تم حفظ الإعدادات');
+}
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({settings,nextAccountNumber,accounts},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`alikhlas-backup-${localDate()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('تم تصدير النسخة الاحتياطية');
+}
+
+function importBackup(e){
+  const file=e.target.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(Array.isArray(data.accounts))accounts=data.accounts;
+      if(data.settings)settings={...defaultSettings,...data.settings};
+      nextAccountNumber=normalizeSequence();
+      saveData();
+      applySettingsToUI();
+      renderAccounts();
+      closeModal('settingsModal');
+      showToast('تم استيراد البيانات بنجاح');
+    }catch{
+      showToast('ملف النسخة الاحتياطية غير صالح');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+
+applySettingsToUI();
 renderAccounts();
 </script>
 </body>
